@@ -6,13 +6,20 @@
           <q-tab name="info" label="Información General" />
           <q-tab name="compras" label="Compras" />
         </q-tabs>
-        <q-tab-panels v-model="activeTab" animated class="bg-transparent text-white">
-          <q-tab-panel name="info">
-            <div>Información de usuario.</div>
-          </q-tab-panel>
+        <q-tab-panels v-model="activeTab" animated class="bg-transparent">
           <q-tab-panel name="compras">
-            <div v-if="loadingCarts">Cargando compras...</div>
-            <div v-else>Se encontraron {{ carts.length }} carritos.</div>
+            <div v-for="cart in carts" :key="cart.id" class="q-mb-md">
+              <div>Carrito ID: {{ cart.id }}</div>
+              <q-markup-table dark dense>
+                <tbody>
+                  <tr v-for="prod in cart.products" :key="prod.id">
+                    <td>{{ prod.title }}</td>
+                    <td>Cant: {{ prod.quantity }}</td>
+                    <td>Precio: ${{ prod.price }}</td>
+                  </tr>
+                </tbody>
+              </q-markup-table>
+            </div>
           </q-tab-panel>
         </q-tab-panels>
       </q-card-section>
@@ -26,19 +33,13 @@ const props = defineProps({ modelValue: Boolean, user: Object })
 const emit = defineEmits(['update:modelValue'])
 const activeTab = ref('info')
 const carts = ref([])
-const loadingCarts = ref(false)
 const isOpen = computed({
   get: () => props.modelValue,
   set: (val) => emit('update:modelValue', val)
 })
 const loadUserCarts = async (id) => {
-  loadingCarts.value = true
-  try {
-    const res = await api.get('/users/' + id + '/carts')
-    carts.value = res.data.carts || []
-  } finally {
-    loadingCarts.value = false
-  }
+  const res = await api.get('/users/' + id + '/carts')
+  carts.value = res.data.carts || []
 }
 watch(() => props.user.id, (id) => { if (id) loadUserCarts(id) }, { immediate: true })
 </script>
