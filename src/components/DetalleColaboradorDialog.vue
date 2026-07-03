@@ -7,8 +7,20 @@
         <q-btn icon="close" flat round dense v-close-popup />
       </q-card-section>
       <q-card-section>
-        <div class="text-h6">{{ user.firstName }} {{ user.lastName }}</div>
-        <div class="text-subtitle2">{{ user.company?.title }}</div>
+        <div class="profile-name text-h5 text-weight-bold">{{ user.firstName }} {{ user.lastName }}</div>
+        <div class="row q-col-gutter-md q-pt-md">
+          <div class="col-12 col-md-6">
+            <div class="text-weight-bold">Datos Personales</div>
+            <div>Edad: {{ user.age }} años</div>
+            <div>Género: {{ user.gender }}</div>
+            <div>Email: {{ user.email }}</div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="text-weight-bold">Información Laboral</div>
+            <div>Empresa: {{ user.company?.name }}</div>
+            <div>Cargo: {{ user.company?.title }}</div>
+          </div>
+        </div>
       </q-card-section>
     </q-card>
   </q-dialog>
