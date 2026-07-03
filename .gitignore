@@ -1,0 +1,9 @@
+.quasar
+.vscode
+node_modules
+dist
+.env
+.env.*
+.DS_Store
+.oxlintrc.json
+.oxfmtrc.json
