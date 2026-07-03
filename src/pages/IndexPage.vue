@@ -171,19 +171,17 @@
         class="custom-table"
         no-data-label="No se encontraron colaboradores que coincidan con la búsqueda o filtros."
       >
-        <!-- Custom Photo / Avatar Slot -->
-        <template v-slot:body-cell-image="props">
-          <q-td :props="props">
-            <q-avatar size="40px" class="table-avatar">
-              <q-img :src="props.row.image || 'https://cdn.quasar.dev/img/avatar.png'" />
-            </q-avatar>
-          </q-td>
-        </template>
-
-        <!-- Custom Full Name Slot -->
+        <!-- Custom Collaborator Column (Photo + Name) -->
         <template v-slot:body-cell-fullName="props">
-          <q-td :props="props" class="text-weight-medium text-white">
-            {{ props.row.firstName }} {{ props.row.lastName }}
+          <q-td :props="props">
+            <div class="row items-center no-wrap">
+              <q-avatar size="36px" class="q-mr-md table-avatar">
+                <q-img :src="props.row.image || 'https://cdn.quasar.dev/img/avatar.png'" />
+              </q-avatar>
+              <div class="text-weight-medium text-white font-body">
+                {{ props.row.firstName }} {{ props.row.lastName }}
+              </div>
+            </div>
           </q-td>
         </template>
 
@@ -197,6 +195,22 @@
               class="q-mr-xs"
             />
             {{ props.row.gender === 'male' ? 'Masculino' : props.row.gender === 'female' ? 'Femenino' : props.row.gender }}
+          </q-td>
+        </template>
+
+        <!-- Custom Company + Title Info Slot -->
+        <template v-slot:body-cell-companyInfo="props">
+          <q-td :props="props">
+            <div class="text-white text-weight-medium">{{ props.row.company?.name || 'N/A' }}</div>
+            <div class="text-caption text-grey-5">{{ props.row.company?.title || 'N/A' }}</div>
+          </q-td>
+        </template>
+
+        <!-- Custom Location Info Slot (País + Ciudad) -->
+        <template v-slot:body-cell-locationInfo="props">
+          <q-td :props="props">
+            <div class="text-white text-weight-medium">{{ props.row.address?.country || 'USA' }}</div>
+            <div class="text-caption text-grey-5">{{ props.row.address?.city || 'N/A' }}</div>
           </q-td>
         </template>
 
@@ -345,15 +359,12 @@ function filterCityFn (val, update) {
 
 // Columns definition
 const columns = [
-  { name: 'image', align: 'center', label: 'Foto', field: 'image' },
-  { name: 'fullName', align: 'left', label: 'Nombre Completo', field: row => `${row.firstName} ${row.lastName}` },
+  { name: 'fullName', align: 'left', label: 'Colaborador', field: row => `${row.firstName} ${row.lastName}` },
   { name: 'age', align: 'center', label: 'Edad', field: 'age', sortable: true },
   { name: 'gender', align: 'left', label: 'Género', field: 'gender' },
   { name: 'email', align: 'left', label: 'Correo Electrónico', field: 'email' },
-  { name: 'company', align: 'left', label: 'Empresa', field: row => row.company?.name || 'N/A', sortable: true },
-  { name: 'title', align: 'left', label: 'Cargo', field: row => row.company?.title || 'N/A' },
-  { name: 'country', align: 'left', label: 'País', field: row => row.address?.country || 'USA' },
-  { name: 'city', align: 'left', label: 'Ciudad', field: row => row.address?.city || 'N/A' },
+  { name: 'companyInfo', align: 'left', label: 'Trabajo', field: row => row.company?.name || 'N/A', sortable: true },
+  { name: 'locationInfo', align: 'left', label: 'Ubicación', field: row => row.address?.country || 'USA' },
   { name: 'actions', align: 'center', label: 'Acciones' }
 ]
 
